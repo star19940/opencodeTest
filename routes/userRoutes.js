@@ -1,9 +1,16 @@
 const express = require('express');
 const { body } = require('express-validator');
 const userController = require('../controllers/userController');
-const auth = require('../utils/auth');
+const { UserService, AuthService } = require('../services');
 
 const router = express.Router();
+
+// Initialize services
+const userService = new UserService();
+const authService = new AuthService();
+
+// Set dependencies in controller
+userController.setDependencies(userService, authService);
 
 // Validation middleware
 const validateUser = [
